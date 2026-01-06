@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Google</title>
+<style>
+#search {
+    position: absolute;
+    top: 400px;
+    left: 560px;
+    width: 250px;
+    padding: 10px 20px;
+    border-radius: 25px; /* arrondir les bords */
+    border: 2px solid #ccc; /* bord gris clair */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* légère ombre */
+    font-size: 16px;
+    outline: none; /* supprimer le contour bleu à la sélection */
+    transition: all 0.3s ease;
+}
+
+#search:focus {
+    border-color: #4285F4; /* bleu Google quand focus */
+    box-shadow: 0 6px 12px rgba(66,133,244,0.3); /* ombre bleue au focus */
+}
+#liste {
+    position: absolute;
+    top: 450px;
+    left: 650px;
+    display: none;
+}
+#description {
+    position: absolute;
+    top: 600px;
+    left: 650px;
+    width: 300px;
+}
+</style>
+</head>
+<body>
+
+<input type="text" id="search" placeholder="Rechercher..." onkeyup="rechercher()">
+
+<ul id="liste">
+    <li onclick="afficherDescription('pomme')">Pomme</li>
+    <li onclick="afficherDescription('banane')">Banane</li>
+    <li onclick="afficherDescription('fraise')">Fraise</li>
+    <li onclick="afficherDescription('orange')">Orange</li>
+    <li onclick="afficherDescription('tom')">Tom</li>
+    <li onclick="afficherDescription('chaise')">Chaise</li>
+    <li onclick="afficherDescription('table')">Table</li>
+    <li onclick="afficherDescription('lit')">Lit</li>
+    <li onclick="afficherDescription('stylo')">Stylo</li>
+    <li onclick="afficherDescription('livre')">Livre</li>
+    <li onclick="afficherDescription('ordinateur')">Ordinateur</li>
+    <li onclick="afficherDescription('téléphone')">Télephone</li>
+    <li onclick="afficherDescription('sac')">Sac</li>
+    <li onclick="afficherDescription('lampe')">Lampe</li>
+    <li onclick="afficherDescription('porte')">Porte</li>
+    <li onclick="afficherDescription('avion')">Avion</li>
+    <li onclick="afficherDescription('bateau')">Bateau</li>
+    <li onclick="afficherDescription('montagne')">Montagne</li>
+    <li onclick="afficherDescription('rivière')">Rivière</li>
+    <li onclick="afficherDescription('nuage')">Nuage</li>
+    <li onclick="afficherDescription('stylet')">Stylet</li>
+    <li onclick="afficherDescription('carnet')">Carnet</li>
+    <li onclick="afficherDescription('bouteille')">Bouteille</li>
+    <li onclick="afficherDescription('verre')">Verre</li>
+    <li onclick="afficherDescription('chaussure')">Chaussure</li>
+    <li onclick="afficherDescription('tasse')">Tasse</li>
+    <li onclick="afficherDescription('clavier')">Clavier</li>
+    <li onclick="afficherDescription('souris')">Souris</li>
+    <li onclick="afficherDescription('écran')">Écran</li>
+    <li onclick="afficherDescription('ciseaux')">Ciseaux</li>
+    <li onclick="afficherDescription('crayon')">Crayon</li>
+    <li onclick="afficherDescription('gomme')">Gomme</li>
+    <li onclick="afficherDescription('sac à dos')">Sac à dos</li>
+    <li onclick="afficherDescription('banc')">Banc</li>
+    <li onclick="afficherDescription('voiture')">Voiture</li>
+    <li onclick="afficherDescription('vélo')">Vélo</li>
+    <li onclick="afficherDescription('ballon')">Ballon</li>
+    <li onclick="afficherDescription('stylo-plume')">Stylo-plume</li>
+    <li onclick="afficherDescription('papier')">Papier</li>
+    <li onclick="afficherDescription('agenda')">Agenda</li>
+    <li onclick="afficherDescription('montre')">Montre</li>
+    <li onclick="afficherDescription('lunettes')">Lunettes</li>
+    <li onclick="afficherDescription('clé')">Clé</li>
+    <li onclick="afficherDescription('porte-monnaie')">Porte-monnaie</li>
+    <li onclick="afficherDescription('radio')">Radio</li>
+    <li onclick="afficherDescription('télévision')">Télévision</li>
+    <li onclick="afficherDescription('ordinateur portable')">Ordinateur portable</li>
+    <li onclick="afficherDescription('chargeur')">Chargeur</li>
+    <li onclick="afficherDescription('écouteurs')">Écouteurs</li>
+    <li onclick="afficherDescription('haut-parleur')">Haut-parleur</li>
+    <li onclick="afficherDescription('lampe de bureau')">Lampe de bureau</li>
+    <li onclick="afficherDescription('cafetière')">Cafetière</li>
+    <li onclick="afficherDescription('four')">Four</li>
+    <li onclick="afficherDescription('réfrigérateur')">Réfrigérateur</li>
+    <li onclick="afficherDescription('micro-ondes')">Micro-ondes</li>
+    <li onclick="afficherDescription('chaudron')">Chaudron</li>
+    <li onclick="afficherDescription('tapis')">Tapis</li>
+    <li onclick="afficherDescription('rideau')">Rideau</li>
+    <li onclick="afficherDescription('plante')">Plante</li>
+    <li onclick="afficherDescription('papillon')">Papillon</li>
+    <li onclick="afficherDescription('chien')">Chien</li>
+    <li onclick="afficherDescription('chat')">Chat</li>
+    <li onclick="afficherDescription('poisson')">Poisson</li>
+    <li onclick="afficherDescription('oiseau')">Oiseau</li>
+    <li onclick="afficherDescription('vélo électrique')">Vélo électrique</li>
+    <li onclick="afficherDescription('glace')">Glace</li>
+    <li onclick="afficherDescription('pizza')">Pizza</li>
+    <li onclick="afficherDescription('hamburger')">Hamburger</li>
+    <li onclick="afficherDescription('salade')">Salade</li>
+    <li onclick="afficherDescription('tomate')">Tomate</li>
+    <li onclick="afficherDescription('carotte')">Carotte</li>
+    <li onclick="afficherDescription('citron')">Citron</li>
+    <li onclick="afficherDescription('chaussette')">Chaussette</li>
+    <li onclick="afficherDescription('gant')">Gant</li>
+    <li onclick="afficherDescription('écharpe')">Écharpe</li>
+    <li onclick="afficherDescription('chapeau')">Chapeau</li>
+    <li onclick="afficherDescription('lunette de soleil')">Lunette de soleil</li>
+    <li onclick="afficherDescription('ordinateur de bureau')">Ordinateur de bureau</li>
+    <li onclick="afficherDescription('imprimante')">Imprimante</li>
+    <li onclick="afficherDescription('scanner')">Scanner</li>
+    <li onclick="afficherDescription('télécommande')">Télécommande</li>
+    <li onclick="afficherDescription('casque')">Casque</li>
+    <li onclick="afficherDescription('ballon de foot')">Ballon de foot</li>
+    <li onclick="afficherDescription('raquette')">Raquette</li>
+    <li onclick="afficherDescription('vélo d’appartement')">Vélo d’appartement</li>
+    <li onclick="afficherDescription('tapis de yoga')">Tapis de yoga</li>
+    <li onclick="afficherDescription('guitare')">Guitare</li>
+    <li onclick="afficherDescription('piano')">Piano</li>
+    <li onclick="afficherDescription('batterie')">Batterie</li>
+    <li onclick="afficherDescription('microphone')">Microphone</li>
+    <li onclick="afficherDescription('caméra')">Caméra</li>
+    <li onclick="afficherDescription('projecteur')">Projecteur</li>
+    <li onclick="afficherDescription('bougie')">Bougie</li>
+    <li onclick="afficherDescription('lampe torche')">Lampe torche</li>
+    <li onclick="afficherDescription('couteau')">Couteau</li>
+    <li onclick="afficherDescription('fourchette')">Fourchette</li>
+    <li onclick="afficherDescription('cuillère')">Cuillère</li>
+    <li onclick="afficherDescription('assiette')">Assiette</li>
+    <li onclick="afficherDescription('verre à eau')">Verre à eau</li>
+    <li onclick="afficherDescription('chaise pliante')">Chaise pliante</li>
+    <li onclick="afficherDescription('table de jardin')">Table de jardin</li>
+    <li onclick="afficherDescription('barbecue')">Barbecue</li>
+    <li onclick="afficherDescription('hamac')">Hamac</li>
+
+</ul>
+
+<p id="description"></p>
+
+<script>
+// Recherche dynamique
+function rechercher() {
+    let texte = document.getElementById("search").value.toLowerCase();
+    let elements = document.querySelectorAll("#liste li");
+    let liste = document.getElementById("liste");
+
+    liste.style.display = texte === "" ? "none" : "block";
+
+    elements.forEach(item => {
+        item.style.display = item.textContent.toLowerCase().includes(texte) ? "" : "none";
+    });
+}
+
+// Dictionnaire des mots (50 mots inclus)
+const descriptions = {
+    "pomme": "La pomme est un fruit rouge ou vert, sucré et croquant.",
+    "banane": "La banane est un fruit jaune, doux et riche en énergie.",
+    "fraise": "La fraise est un fruit rouge, petit et parfumé.",
+    "orange": "L'orange est un fruit rond et juteux, riche en vitamine C.",
+    "tom": "Tom est juste un très bon ami, quoique parfois égoïste.",
+    "chaise": "La chaise est un objet servant à s'asseoir, avec un dossier et des pieds.",
+    "table": "La table est un meuble avec une surface plane, utilisée pour manger ou travailler.",
+    "lit": "Le lit est un meuble conçu pour dormir ou se reposer.",
+    "stylo": "Le stylo est un outil servant à écrire, contenant de l'encre.",
+    "livre": "Le livre est un ensemble de pages reliées, contenant du texte ou des images.",
+    "ordinateur": "L'ordinateur est un appareil électronique permettant de traiter des informations.",
+    "téléphone": "Le téléphone est un appareil servant à communiquer à distance.",
+    "sac": "Le sac est un objet utilisé pour transporter des affaires.",
+    "lampe": "La lampe est un objet qui produit de la lumière.",
+    "porte": "La porte est un élément qui permet de fermer ou d'ouvrir un passage.",
+    "stylet": "Le stylet est un outil pour dessiner sur tablette.",
+    "carnet": "Le carnet permet de noter des idées ou des listes.",
+    "bouteille": "La bouteille sert à contenir des liquides.",
+    "verre": "Le verre est un récipient pour boire.",
+    "chaussure": "La chaussure protège le pied.",
+    "tasse": "La tasse sert à boire des boissons chaudes.",
+    "clavier": "Le clavier sert à écrire sur l'ordinateur.",
+    "souris": "La souris permet de naviguer sur l'ordinateur.",
+    "écran": "L'écran affiche des images et des vidéos.",
+    "ciseaux": "Les ciseaux servent à couper du papier ou du tissu.",
+    "crayon": "Le crayon sert à écrire ou dessiner.",
+    "gomme": "La gomme efface le crayon.",
+    "sac à dos": "Le sac à dos permet de transporter des affaires.",
+    "banc": "Le banc est pour s’asseoir, souvent en extérieur.",
+    "voiture": "La voiture permet de se déplacer rapidement.",
+    "vélo": "Le vélo est un moyen de transport écologique.",
+    "ballon": "Le ballon sert à jouer à différents sports.",
+    "stylo-plume": "Le stylo-plume est un outil d’écriture classique.",
+    "avion": "L’avion permet de voyager rapidement dans les airs.",
+    "bateau": "Le bateau sert à naviguer sur l’eau.",
+    "montagne": "La montagne est un relief élevé de la Terre.",
+    "rivière": "La rivière est un cours d’eau naturel.",
+    "nuage": "Le nuage flotte dans le ciel et contient de l’eau.",
+    "papillon": "Le papillon est un insecte aux ailes colorées.",
+    "chien": "Le chien est un animal domestique fidèle.",
+    "chat": "Le chat est un animal domestique indépendant et agile.",
+    "poisson": "Le poisson vit dans l’eau et nage avec ses nageoires.",
+    "oiseau": "L’oiseau est un animal qui vole grâce à ses ailes.",
+    "vélo électrique": "Le vélo électrique aide à pédaler avec un moteur.",
+    "glace": "La glace est un dessert froid et sucré.",
+    "pizza": "La pizza est un plat rond avec de la pâte, de la sauce et du fromage.",
+    "hamburger": "Le hamburger est un sandwich garni de viande et légumes.",
+    "salade": "La salade est un plat de légumes frais.",
+    "tomate": "La tomate est un légume rouge souvent utilisé en cuisine.",
+    "carotte": "La carotte est un légume orange riche en vitamines.",
+    "citron": "Le citron est un fruit jaune acide.",
+    "chaussette": "La chaussette protège le pied et garde la chaleur.",
+    "gant": "Le gant protège la main du froid ou du travail.",
+    "écharpe": "L’écharpe se porte autour du cou pour se protéger du froid.",
+    "chapeau": "Le chapeau se porte sur la tête pour se protéger du soleil.",
+    "lunette de soleil": "Les lunettes de soleil protègent les yeux des rayons UV.",
+    "ordinateur de bureau": "L’ordinateur de bureau sert à travailler ou jouer à la maison.",
+    "imprimante": "L’imprimante permet d’imprimer des documents sur papier.",
+    "scanner": "Le scanner permet de numériser des documents.",
+    "télécommande": "La télécommande sert à contrôler un appareil à distance.",
+    "casque": "Le casque protège la tête lors de déplacements ou sports.",
+    "ballon de foot": "Le ballon de foot est utilisé pour jouer au football.",
+    "raquette": "La raquette sert à jouer au tennis ou badminton.",
+    "vélo d’appartement": "Le vélo d’appartement sert à faire du sport à l’intérieur.",
+    "tapis de yoga": "Le tapis de yoga sert pour la pratique du yoga.",
+    "guitare": "La guitare est un instrument de musique à cordes.",
+    "piano": "Le piano est un instrument de musique avec des touches noires et blanches.",
+    "batterie": "La batterie est un instrument de musique pour frapper le rythme.",
+    "microphone": "Le microphone amplifie la voix ou le son.",
+    "caméra": "La caméra permet de filmer ou prendre des photos.",
+    "projecteur": "Le projecteur sert à afficher des images sur un écran.",
+    "bougie": "La bougie produit de la lumière lorsqu’on l’allume.",
+    "lampe torche": "La lampe torche éclaire un chemin dans le noir.",
+    "couteau": "Le couteau sert à couper des aliments ou matériaux.",
+    "fourchette": "La fourchette sert à manger en piquant les aliments.",
+    "cuillère": "La cuillère sert à manger des aliments liquides ou mous.",
+    "assiette": "L’assiette sert à contenir les aliments pour les manger.",
+    "verre à eau": "Le verre à eau sert à boire de l’eau.",
+    "chaise pliante": "La chaise pliante se plie pour un rangement facile.",
+    "table de jardin": "La table de jardin sert à manger dehors.",
+    "barbecue": "Le barbecue sert à cuire des aliments à l’extérieur.",
+    "hamac": "Le hamac est un tissu suspendu pour se reposer.",
+    "papier": "Le papier est utilisé pour écrire ou dessiner.",
+    "agenda": "L’agenda sert à organiser son emploi du temps.",
+    "montre": "La montre indique l’heure.",
+    "lunettes": "Les lunettes corrigent ou protègent la vue.",
+    "clé": "La clé sert à ouvrir une serrure.",
+    "porte-monnaie": "Le porte-monnaie contient de l’argent ou des cartes.",
+    "radio": "La radio diffuse des sons et musiques.",
+    "télévision": "La télévision diffuse des programmes audiovisuels.",
+    "ordinateur portable": "L’ordinateur portable est mobile et permet de travailler n’importe où.",
+    "chargeur": "Le chargeur recharge les appareils électroniques.",
+    "écouteurs": "Les écouteurs permettent d’écouter de la musique en privé.",
+    "haut-parleur": "Le haut-parleur diffuse du son.",
+    "lampe de bureau": "La lampe de bureau éclaire l’espace de travail.",
+    "cafetière": "La cafetière sert à préparer du café.",
+    "four": "Le four sert à cuire des aliments.",
+    "réfrigérateur": "Le réfrigérateur garde les aliments au frais.",
+    "micro-ondes": "Le micro-ondes chauffe rapidement les aliments.",
+    "chaudron": "Le chaudron sert à cuire des soupes ou des plats.",
+    "tapis": "Le tapis décore et protège le sol.",
+    "rideau": "Le rideau couvre les fenêtres et protège du soleil.",
+    "plante": "La plante embellit et purifie l’air."
+};
+
+function afficherDescription(mot) {
+    const desc = descriptions[mot] || "Aucune description disponible pour ce mot.";
+    document.getElementById("description").textContent = desc;
+}
+
+let positionX = 560;
+document.addEventListener("keydown", function(event) {
+    if(event.key === "ArrowRight") positionX += 10;
+    if(event.key === "ArrowLeft") positionX -= 10;
+    document.getElementById("search").style.left = positionX + "px";
+});
+let positionY = 400; // position initiale
+const searchInput = document.getElementById("search");
+
+document.addEventListener("keydown", function(event) {
+    if(event.key === "ArrowUp") positionY -= 10;    // haut = moins
+    if(event.key === "ArrowDown") positionY += 10;  // bas = plus
+
+    searchInput.style.top = positionY + "px";
+});
+</script>
+</body>
+</html>
